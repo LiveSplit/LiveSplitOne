@@ -626,6 +626,8 @@ export function resolveFrench(text: Label): string {
             return "Se connecter";
         case Label.UpdateAvailable:
             return "Une nouvelle version de LiveSplit One est disponible ! Cliquez ici pour recharger.";
+        case Label.RecoverAttempt:
+            return "Reprendre la tentative interrompue ? Le temps écoulé en votre absence sera compté si le chronomètre tournait. Un chronomètre en pause le restera.";
         case Label.UnsavedChangesBeforeUnload:
             return "Il y a des modifications non enregistrées. Voulez-vous vraiment fermer LiveSplit One ?";
         case Label.OpenSidebarAriaLabel:

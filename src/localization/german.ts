@@ -626,6 +626,8 @@ export function resolveGerman(text: Label): string {
             return "Verbinden";
         case Label.UpdateAvailable:
             return "Eine neue Version von LiveSplit One ist verfügbar! Klicke hier, um neu zu laden.";
+        case Label.RecoverAttempt:
+            return "Den unterbrochenen Versuch wiederherstellen? Bei laufendem Timer wird die verstrichene Zeit mitgezählt. Ein pausierter Timer bleibt pausiert.";
         case Label.UnsavedChangesBeforeUnload:
             return "Es gibt ungespeicherte Änderungen. Möchtest du LiveSplit One wirklich schließen?";
         case Label.OpenSidebarAriaLabel:

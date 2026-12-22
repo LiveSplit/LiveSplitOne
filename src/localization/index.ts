@@ -328,6 +328,7 @@ export enum Label {
     Connect,
     UpdateAvailable,
     UnsavedChangesBeforeUnload,
+    RecoverAttempt,
     OpenSidebarAriaLabel,
     FailedToSaveLayout,
     FailedToSaveHotkeys,

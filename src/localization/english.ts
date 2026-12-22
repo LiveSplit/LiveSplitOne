@@ -626,6 +626,8 @@ export function resolveEnglish(text: Label): string {
             return "Connect";
         case Label.UpdateAvailable:
             return "A new version of LiveSplit One is available! Click here to reload.";
+        case Label.RecoverAttempt:
+            return "Restore the interrupted attempt? Running timers include the time away. Paused timers stay paused.";
         case Label.UnsavedChangesBeforeUnload:
             return "There are unsaved changes. Do you really want to close LiveSplit One?";
         case Label.OpenSidebarAriaLabel:
