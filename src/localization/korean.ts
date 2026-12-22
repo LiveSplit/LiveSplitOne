@@ -626,6 +626,8 @@ export function resolveKorean(text: Label): string {
             return "연결";
         case Label.UpdateAvailable:
             return "새 버전의 LiveSplit One을 사용할 수 있습니다! 여기를 클릭하여 다시 로드하세요.";
+        case Label.RecoverAttempt:
+            return "중단된 시도를 복원할까요? 실행 중이던 타이머에는 자리를 비운 시간도 포함됩니다. 일시 정지된 타이머는 그대로 유지됩니다.";
         case Label.UnsavedChangesBeforeUnload:
             return "저장되지 않은 변경 사항이 있습니다. LiveSplit One을 정말로 닫으시겠습니까?";
         case Label.OpenSidebarAriaLabel:

@@ -626,6 +626,8 @@ export function resolveRussian(text: Label): string {
             return "Подключиться";
         case Label.UpdateAvailable:
             return "Доступна новая версия LiveSplit One! Нажмите здесь, чтобы перезагрузить.";
+        case Label.RecoverAttempt:
+            return "Восстановить прерванную попытку? Если таймер шёл, время отсутствия будет учтено. Если он был на паузе, пауза сохранится.";
         case Label.UnsavedChangesBeforeUnload:
             return "Есть несохранённые изменения. Вы действительно хотите закрыть LiveSplit One?";
         case Label.OpenSidebarAriaLabel:

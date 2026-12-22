@@ -629,6 +629,8 @@ export function resolveChineseTraditional(text: Label): string {
             return "連線";
         case Label.UpdateAvailable:
             return "LiveSplit One 已有新版本！點擊此處重新載入。";
+        case Label.RecoverAttempt:
+            return "要復原上次中斷的計時嗎？進行中的計時會計入離開期間的時間，已暫停的計時會保持暫停。";
         case Label.UnsavedChangesBeforeUnload:
             return "尚有未儲存的變更。確定要關閉 LiveSplit One 嗎？";
         case Label.OpenSidebarAriaLabel:

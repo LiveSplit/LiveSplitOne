@@ -45,6 +45,8 @@ import { SplitsSelection, type EditingInfo } from "./views/SplitsSelection";
 import { LayoutView } from "./views/LayoutView";
 import { ToastContainer, toast } from "react-toastify";
 import * as Storage from "../storage";
+import type { AttemptBackup } from "../storage/attempt";
+import { AttemptRecovery, restoreAttempt } from "../util/AttemptRecovery";
 import { UrlCache } from "../util/UrlCache";
 import {
     HotkeySystem_add_window,
@@ -130,6 +132,7 @@ type Menu =
 
 export interface Props {
     splits?: Uint8Array;
+    recovery?: AttemptBackup;
     layout?: Storage.LayoutSettings;
     comparison?: string;
     timingMethod: TimingMethod;
@@ -187,8 +190,19 @@ export class LiveSplit extends React.Component<Props, State> {
         const hotkeys = await Storage.loadHotkeys();
         const [layoutWidth, layoutHeight] = await Storage.loadLayoutDims();
         const generalSettings = await Storage.loadGeneralSettings();
+        const backup = await Storage.attempts
+            .read(splitsKey)
+            .catch(() => undefined);
+        // Confirm before creating the timer. A runner may have opened a second
+        // tab intentionally, in which case the first tab keeps its backup.
+        const recovery =
+            backup !== undefined &&
+            window.confirm(resolve(Label.RecoverAttempt, generalSettings.lang))
+                ? backup
+                : undefined;
 
         return {
+            recovery,
             splits,
             splitsKey,
             layout,
@@ -201,6 +215,7 @@ export class LiveSplit extends React.Component<Props, State> {
         };
     }
 
+    private readonly recovery: AttemptRecovery;
     private isDesktopQuery = window.matchMedia("(min-width: 600px)");
     private colorSchemeQuery = window.matchMedia(
         "(prefers-color-scheme: dark)",
@@ -212,12 +227,17 @@ export class LiveSplit extends React.Component<Props, State> {
     constructor(props: Props) {
         super(props);
 
-        const run = this.getDefaultRun();
-        const timer = expect(
-            Timer.new(run),
-            "The Default Run should be a valid Run",
-            props.generalSettings.lang,
-        );
+        const restored =
+            props.recovery === undefined
+                ? null
+                : restoreAttempt(props.recovery);
+        const timer =
+            restored ??
+            expect(
+                Timer.new(this.getDefaultRun()),
+                "The Default Run should be a valid Run",
+                props.generalSettings.lang,
+            );
 
         const commandSink = new LSOCommandSink(timer, this);
 
@@ -227,7 +247,7 @@ export class LiveSplit extends React.Component<Props, State> {
             props.generalSettings.lang,
         );
 
-        if (props.splits !== undefined) {
+        if (restored === null && props.splits !== undefined) {
             using result = Run.parseArray(props.splits, "");
             if (result.parsedSuccessfully()) {
                 using r = result.unwrap();
@@ -256,6 +276,13 @@ export class LiveSplit extends React.Component<Props, State> {
         }
 
         const isDesktop = this.isDesktopQuery.matches;
+        const openedSplitsKey =
+            restored === null ? props.splitsKey : props.recovery?.splitsKey;
+        this.recovery = new AttemptRecovery(
+            timer,
+            Storage.attempts,
+            openedSplitsKey,
+        );
 
         const renderer = new WebRenderer();
         renderer
@@ -278,7 +305,7 @@ export class LiveSplit extends React.Component<Props, State> {
             storedLayoutHeight: props.layoutHeight,
             commandSink,
             hotkeySystem,
-            openedSplitsKey: props.splitsKey,
+            openedSplitsKey,
             renderer,
             generalSettings: props.generalSettings,
             serverConnection: null,
@@ -328,6 +355,11 @@ export class LiveSplit extends React.Component<Props, State> {
     }
 
     public override componentDidMount() {
+        // A recovered timer already has a running or paused attempt and
+        // won't emit a new Started event.
+        this.recovery.save();
+        document.addEventListener("visibilitychange", this.recovery.flush);
+        window.addEventListener("pagehide", this.recovery.flush);
         this.scrollEvent = { handleEvent: (e: WheelEvent) => this.onScroll(e) };
         window.addEventListener("wheel", this.scrollEvent);
         this.rightClickEvent = {
@@ -372,6 +404,9 @@ export class LiveSplit extends React.Component<Props, State> {
     }
 
     public override componentWillUnmount() {
+        document.removeEventListener("visibilitychange", this.recovery.flush);
+        window.removeEventListener("pagehide", this.recovery.flush);
+        this.recovery.flush();
         window.removeEventListener(
             "wheel",
             expect(
@@ -777,6 +812,7 @@ export class LiveSplit extends React.Component<Props, State> {
     }
 
     public setSplitsKey(openedSplitsKey?: number) {
+        this.recovery.setKey(openedSplitsKey);
         this.setState({
             openedSplitsKey,
         });
@@ -1081,6 +1117,7 @@ export class LiveSplit extends React.Component<Props, State> {
     }
 
     handleEvent(event: Event): void {
+        this.recovery.handle(event);
         this.state.theRunClient?.handleEvent(
             event,
             this.state.commandSink.getTimer(),
@@ -1146,6 +1183,8 @@ export class LiveSplit extends React.Component<Props, State> {
     }
 
     runChanged(): void {
+        // Initial setRun() happens before recovery is attached.
+        this.recovery?.clear();
         this.currentComparisonChanged();
         this.currentPhaseChanged();
         this.currentSplitChanged();

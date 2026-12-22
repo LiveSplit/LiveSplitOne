@@ -626,6 +626,8 @@ export function resolveJapanese(text: Label): string {
             return "接続";
         case Label.UpdateAvailable:
             return "LiveSplit One の新しいバージョンがあります。ここをクリックして再読み込みしてください。";
+        case Label.RecoverAttempt:
+            return "中断した試行を復元しますか？ 計測中だった場合は閉じていた間の時間も含まれます。一時停止中だった場合はそのままです。";
         case Label.UnsavedChangesBeforeUnload:
             return "未保存の変更があります。本当に LiveSplit One を閉じますか？";
         case Label.OpenSidebarAriaLabel:

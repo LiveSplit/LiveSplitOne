@@ -13,6 +13,7 @@ import "./css/main.css";
 try {
     const {
         splits,
+        recovery,
         splitsKey,
         layout,
         comparison,
@@ -59,6 +60,7 @@ try {
     root.render(
         <LiveSplit
             {...(splits === undefined ? {} : { splits })}
+            {...(recovery === undefined ? {} : { recovery })}
             {...(layout === undefined ? {} : { layout })}
             {...(comparison === undefined ? {} : { comparison })}
             timingMethod={timingMethod}

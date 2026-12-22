@@ -14,6 +14,19 @@ The latest desktop version of LiveSplit One, with support for global hotkeys, ca
 > [!NOTE]
 > This is not yet optimized for desktop usage. It's mostly the same as the web version and there is no update mechanism.
 
+## Recovering an interrupted attempt
+
+If you close LiveSplit One while running or paused, you can restore the
+attempt the next time you open it in the same browser profile. Running
+timers include the time away, using the device clock. Paused timers stay
+paused. The recovery copy is stored locally in IndexedDB, separately from
+your saved splits. It includes skipped segments, game time and pauses.
+
+There is one recovery slot per browser profile and site. Starting another
+attempt replaces the previous copy. Resetting or finishing removes the
+active copy. Keep saving or exporting your splits as usual, especially
+before clearing site data or changing devices.
+
 ## Build Instructions
 
 In order to build LiveSplit One, you need to install
@@ -48,6 +61,9 @@ You are now ready to build livesplit-core, which powers LiveSplit One:
 ```bash
 npm run build:core
 ```
+
+After building the core, run `npm run test:recovery` to exercise the generated
+WebAssembly bindings and the recovery store with an in-memory IndexedDB.
 
 Now you can build and host LiveSplit One:
 

@@ -626,6 +626,8 @@ export function resolveDutch(text: Label): string {
             return "Verbinden";
         case Label.UpdateAvailable:
             return "Er is een nieuwe versie van LiveSplit One beschikbaar! Klik hier om opnieuw te laden.";
+        case Label.RecoverAttempt:
+            return "De onderbroken poging herstellen? De verstreken tijd telt mee als de timer liep. Een gepauzeerde timer blijft gepauzeerd.";
         case Label.UnsavedChangesBeforeUnload:
             return "Er zijn niet-opgeslagen wijzigingen. Wil je LiveSplit One echt sluiten?";
         case Label.OpenSidebarAriaLabel:

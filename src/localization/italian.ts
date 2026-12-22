@@ -626,6 +626,8 @@ export function resolveItalian(text: Label): string {
             return "Connetti";
         case Label.UpdateAvailable:
             return "È disponibile una nuova versione di LiveSplit One! Clicca qui per ricaricare.";
+        case Label.RecoverAttempt:
+            return "Ripristinare il tentativo interrotto? Il tempo trascorso durante la tua assenza verrà incluso se il timer era in esecuzione. Se era in pausa, resterà in pausa.";
         case Label.UnsavedChangesBeforeUnload:
             return "Ci sono modifiche non salvate. Vuoi davvero chiudere LiveSplit One?";
         case Label.OpenSidebarAriaLabel:

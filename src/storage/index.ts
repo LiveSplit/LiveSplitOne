@@ -1,4 +1,5 @@
 import { openDB, type IDBPDatabase } from "idb";
+import { AttemptStorage } from "./attempt";
 import { type Option, assert } from "../util/OptionUtil";
 import { type RunRef, Run, TimingMethod, type Language } from "../livesplit-core";
 import {
@@ -16,6 +17,7 @@ const DEFAULT_LAYOUT_WIDTH = 300;
 const DEFAULT_LAYOUT_HEIGHT = 500;
 
 let db: Option<Promise<IDBPDatabase<unknown>>> = null;
+export const attempts = new AttemptStorage(getDb);
 
 export interface SplitsInfo {
     game: string;

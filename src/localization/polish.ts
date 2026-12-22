@@ -626,6 +626,8 @@ export function resolvePolish(text: Label): string {
             return "Połącz";
         case Label.UpdateAvailable:
             return "Dostępna jest nowa wersja LiveSplit One! Kliknij tutaj, aby przeładować.";
+        case Label.RecoverAttempt:
+            return "Przywrócić przerwaną próbę? Jeśli stoper działał, czas nieobecności zostanie doliczony. Wstrzymany stoper pozostanie wstrzymany.";
         case Label.UnsavedChangesBeforeUnload:
             return "Masz niezapisane zmiany. Czy na pewno chcesz zamknąć LiveSplit One?";
         case Label.OpenSidebarAriaLabel:
